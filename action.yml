@@ -1,0 +1,44 @@
+name: '4-Viewport Screenshot Check'
+description: 'Screenshot a URL on phone, tablet, desktop and wide desktop, and fail when the page scrolls sideways. Runs on Apify with your own token.'
+author: 'La Maschinerie'
+branding:
+  icon: 'monitor'
+  color: 'purple'
+inputs:
+  url:
+    description: 'Public web address to check, for example https://example.com or your preview deployment.'
+    required: true
+  apify-token:
+    description: 'Your Apify API token. Store it as a repository secret. Without a token the step is skipped with a warning.'
+    required: false
+    default: ''
+  full-page:
+    description: 'true = capture the whole page from top to bottom. false = only the first screen.'
+    required: false
+    default: 'false'
+  wait-seconds:
+    description: 'Extra wait after the page has loaded, 0 to 10 seconds. Helps with pages that load content late.'
+    required: false
+    default: '1'
+  fail-on-overflow:
+    description: 'true = mark the step as failed when any viewport scrolls sideways.'
+    required: false
+    default: 'true'
+  output-dir:
+    description: 'Folder for the four PNG files and report.json.'
+    required: false
+    default: 'viewport-screenshots'
+  timeout-seconds:
+    description: 'Maximum time for the check on Apify.'
+    required: false
+    default: '240'
+outputs:
+  status:
+    description: 'passed, overflow, failed or skipped'
+  overflow:
+    description: 'true when at least one viewport scrolls sideways'
+  screenshots-dir:
+    description: 'Folder with the four PNG files and report.json'
+runs:
+  using: 'node24'
+  main: 'index.js'
