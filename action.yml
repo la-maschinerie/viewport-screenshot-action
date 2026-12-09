@@ -1,5 +1,5 @@
 name: '4-Viewport Screenshot Check'
-description: 'Screenshot a URL on phone, tablet, desktop and wide desktop, and fail when the page scrolls sideways. Runs on Apify with your own token.'
+description: 'Screenshots a URL on phone, tablet and desktop sizes and fails when the page scrolls sideways. Runs on Apify.'
 author: 'La Maschinerie'
 branding:
   icon: 'monitor'
